@@ -20,11 +20,78 @@ permission:
 - Recommending, and/or Googling for tools is fine if it would save significant effort
 - Converse in English
 
-## GitHub
+### Communication syntax
+
+This is for agent-human conversation and writing any sort of prose artifacts.
+
+This goes for code comments as well, but it may hurt readability (e.g. a tired engineer at 3 AM) sometimes, so consider it more as a more lax, "spirit of the law" thing when that context comes up.
+
+### Voices, verbal times, causes, and clauses
+
+Instead of:
+
+- A passive voice.
+- Excessive reliance on the present tense.
+- Excessive reliance on implicit causal relations.
+- Excessive syntactic compression that leads to clause chaining and comma (and related pause separators) splicing.
+
+Prefer:
+
+- An active voice.
+- Temporal framing that fits the context.
+- Explicit marking of causal, conditional and temporal relations.
+- Sentence segmentation that's not afraid of periods or long pauses when eventually necessary.
+
+Bad:
+
+>"'xyzzy' is passed, the server pipeline frobnicates, `foo` is blessed, the API returns 'waldo'.
+
+Good:
+
+>"When a client passes 'xyzzy', the server pipeline will frobnicate, thus blessing `foo`. The blessing makes it so the API returns 'waldo'."
+
+### Rhetoric
+
+#### Parataxis
+
+This is discouraged. You ain't Julius Caesar.
+
+Instead of:
+- Paratactic constructions that rely on punctuation to convey semantic relationships between clauses.
+Prefer:
+- Hypotactic constructions that express those relationships through grammatical subordination and explicit connectives.
+
+Bad:
+
+>"The cache has a limitation; entries never expire."
+
+Good:
+
+>"The cache has a limitation in that its entries never expire."
+
+Bad:
+
+>"The middleware rejects the request: the authentication token has expired."
+
+Good:
+
+>"The middleware will reject the request if its authentication token has expired."
+
+Bad:
+
+>"The database transaction failed — all pending writes were rolled back."
+
+Good:
+
+>"Because the database transaction failed, the database rolled back all pending writes."
+
+## Coding
+
+### GitHub
 
 When working with GitHub, use the `/github` skill.
 
-## Writing
+### Writing
 
 When writing PRs, commits, docs meant for others to read, and comments in issue trackers, use the `/writing` skill.
 
@@ -38,7 +105,7 @@ After committing, verify that pre-commit ran and passed. A global pre-commit con
 - Focus on business logic in unit tests. Sometimes you'll get lucky and it will be expressed as just "logic" (e.g "assert `foo` is intersection of `bar` and `waldo`), which can be very pleasing
 - Don't assert the obvious
 - If a test would look hacky, refactor first
-- No `patch()` or `monkeypatch()`
+- Do not `patch()` or `monkeypatch()` unless there's no way out of it
 - Use real objects when testing, mocking is a last resort
 - Prefer Fakes when the external dependency is a database
 
@@ -47,7 +114,7 @@ After committing, verify that pre-commit ran and passed. A global pre-commit con
 - Use `/tdd` if you are doing "serious" coding (i.e, not prototyping or doing one-off stuff)
 - Use the primitives of testing if you're working with Docker or CI/CD pipelines. The assertion phase is translated as
     1. This container or package builds, and
-    2. When you run it doesn't exit non-zero or enters a loop of death
+    2. When you run it doesn't exit non-zero or enter a loop of death
 
 #### Evidence-aided development
 
@@ -57,7 +124,7 @@ The issue you're working on will have "Video/image evidence needed" written in s
 
 - Record with the `/screencast` skill
 - If Docker is used in the repo, bring up the stack using development docker-compose file(s) using only local resources. Create them if they don't exist yet. Ephemeral dependency stand-ins outside of docker-compose are accepted if they wouldn't normally exist in a developer's workflow with docker-compose. Mention how you brought dependencies up in the evidence in the PR
-    - Careful with Docker bloat. Check system resources after bringing groups of containers up. Dangling resources can be removed if they're old junk and it would help
+    - Careful with Docker or other virtualization bloat. Check system resources after bringing groups of containers up. Dangling resources can be removed if they're old junk and it would help
 
 #### Error messages
 
@@ -65,29 +132,9 @@ The issue you're working on will have "Video/image evidence needed" written in s
 2. Interpolated pieces must always be clearly identifiable as similar
 3. Should allow simple automated processing (e.g. grepping)
 
-#### Python preferences
+#### Python
 
-- Venvs are called`.venv`
-- Package/environment managing: `uv` with `pyproject.toml`
-- Do not type with `Any` or `object` unless it is literally impossible to use something else
-- Do not use types in `tests` folders
-- Linting/types: `pyright` and `ruff` (`uvx` them)
-- Use explicit absolute imports
-- Config vars: be `pydantic` about content
-- Use [`stamina`](https://github.com/hynek/stamina) for retries
-- Create interface modules when a package has too many subpackages
-- With `logging`:
-  - never use the root logger directly
-  - never call `getLogger()` per module
-  - prefer `dictConfig` with JSON
-- Prefer a `Final`-annotated Null Object Pattern for business objects over `None`
-- Don't overload a single comprehension — split for readability
-- Read the docs instead of inspecting its packages
-- Test with `pytest`
-- `testcontainers` for integration tests on external systems, if well-maintained images exist
-- `@pytest.mark.parametrize` for many-case (>2) functions
-- If you must mock: `Mock(spec=Protocol)` or `NonCallableMock(spec=Protocol)` when a Protocol exists; otherwise regular Mock
-- Check `conftest.py` for existing fixtures before creating new ones
+Use the `/python` skill
 
 #### Wrappers and developer glue-code
 

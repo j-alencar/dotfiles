@@ -79,7 +79,7 @@ end
 >
 >[for each tool, hyperlinking to the installation part of the docs](https://docs.docker.com/engine/install/), should be enough. If you wish you could lockfile it due to known issues, specify a version by prose.
 
-### Bash scripts must be considerate
+### Shell scripts must be considerate
 
 Things that hurt debugging:
 
@@ -146,6 +146,7 @@ ffmpeg -threads "$(nproc --all)" -i in.mkv out.mp4
 
 ## Standards
 
+- Whenever possible, make shell scripts portable via POSIX-compliancy as opposed to being dependant on Bashisms
 - Heredocs should be small
 - Preserve the original command's extensibility in any wrapper
 - Wrappers should not hop between worlds too much with no good reason, e.g going `bash` -> `python3` -> `subprocess` when you could just go `bash` or `python3` -> `subprocess`
